@@ -5,6 +5,7 @@
 # Note: PostgreSQL runs on AWS RDS, not in the cluster
 
 set -e
+cd "$(dirname "$0")"
 
 echo "=========================================="
 echo "JobVector Kubernetes Deployment (AWS EKS)"
@@ -68,6 +69,16 @@ print_info "Waiting for Ollama to be ready (this may take a few minutes)..."
 kubectl wait --for=condition=ready pod -l app=ollama -n jobvector --timeout=180s || print_warning "Ollama pods may still be pulling the model"
 echo ""
 
+# The backend needs a real database address and its passwords
+if grep -q "RDS_ENDPOINT" backend/configmap.yaml; then
+    print_error "Set your database address in backend/configmap.yaml first."
+    exit 1
+fi
+if ! kubectl get secret backend-secret -n jobvector &> /dev/null; then
+    print_error "The secret 'backend-secret' is missing. See docs/deployment.md, step 3."
+    exit 1
+fi
+
 # Deploy Backend
 print_info "Deploying Backend..."
 kubectl apply -f backend/
@@ -98,19 +109,11 @@ echo "=========================================="
 echo "Deployment Summary - AWS EKS"
 echo "=========================================="
 echo ""
-echo "To access the application:"
+echo "To open the application:"
+echo "   terraform -chdir=../terraform output public_url"
 echo ""
-echo "1. Get Frontend LoadBalancer URL:"
-echo "   kubectl get svc frontend -n jobvector"
-echo "   Access via the EXTERNAL-IP shown"
-echo ""
-echo "2. Get Backend LoadBalancer URL:"
-echo "   kubectl get svc backend -n jobvector"
-echo "   Backend API: http://<EXTERNAL-IP>:8080/actuator/health"
-echo ""
-echo "Alternative - Port-forward:"
-echo "   kubectl port-forward svc/frontend 3000:80 -n jobvector"
-echo "   kubectl port-forward svc/backend 8080:8080 -n jobvector"
+echo "To open it without the Nginx proxy (frontend pages only):"
+echo "   kubectl port-forward svc/frontend 3000:3000 -n jobvector"
 echo ""
 echo "To view logs:"
 echo "   kubectl logs -f deployment/backend -n jobvector"
@@ -118,11 +121,7 @@ echo "   kubectl logs -f deployment/frontend -n jobvector"
 echo "   kubectl logs -f deployment/embeddingservice -n jobvector"
 echo "   kubectl logs -f statefulset/ollama -n jobvector"
 echo ""
-echo "Database:"
-echo "   Using AWS RDS PostgreSQL"
-echo "   Endpoint: jobvector-db.cjuy2asg2xaj.eu-west-3.rds.amazonaws.com:5432"
-echo ""
 echo "To delete deployment:"
 echo "   kubectl delete namespace jobvector"
 echo ""
-print_info "Deployment complete! 🚀"
+print_info "Deployment complete."

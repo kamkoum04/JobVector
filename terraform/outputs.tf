@@ -110,36 +110,13 @@ output "ssh_command" {
 
 # Quick Start Guide
 output "next_steps" {
-  description = "Next steps after infrastructure is created"
+  description = "What to do after terraform apply"
   value       = <<-EOT
-  
-  ✅ Infrastructure Created Successfully!
-  
-  📋 Next Steps:
-  
-  1. Configure kubectl for EKS:
+
+  1. Connect kubectl to the cluster:
      aws eks update-kubeconfig --name ${module.eks.cluster_name} --region ${var.aws_region}
-  
-  2. Verify cluster access:
-     kubectl get nodes
-  
-  3. Update Kubernetes ConfigMaps with RDS endpoint:
-     RDS_ENDPOINT: ${module.rds.endpoint}
-  
-  4. Deploy your application:
-     kubectl apply -f kubernetes/namespace/
-     kubectl apply -f kubernetes/backend/
-     kubectl apply -f kubernetes/frontend/
-     kubectl apply -f kubernetes/embedding-service/
-     kubectl apply -f kubernetes/ollama/
-  
-  5. Access your application via LoadBalancer service:
-     kubectl get svc -n jobvector frontend
-  
-  📊 Resources Created:
-  - VPC: ${module.networking.vpc_id}
-  - EKS Cluster: ${module.eks.cluster_name} (3× m7i-flex.large nodes)
-  - RDS Database: ${module.rds.endpoint} (db.t4g.micro)
-  
+
+  2. Continue with docs/deployment.md, step 3.
+
   EOT
 }

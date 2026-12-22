@@ -14,7 +14,6 @@ export const metadata: Metadata = {
   description:
     "Find your perfect job with AI-powered matching. Connect with top employers in Tunisia and discover opportunities that match your skills.",
   keywords: "jobs, careers, employment, Tunisia, AI matching, job search",
-    generator: 'v0.dev'
 }
 
 export default function RootLayout({
