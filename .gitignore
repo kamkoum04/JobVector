@@ -1,45 +1,40 @@
-# === FRONTEND ===
-frontend/node_modules/
+# Secrets and local settings
+.env
+.env.local
+*.pem
+*.key
+*.tfvars
+
+# Frontend
+node_modules/
 frontend/.next/
 frontend/out/
-frontend/.env
-frontend/.turbo/
-frontend/.vercel/
-frontend/pnpm-lock.yaml
-frontend/build/
+frontend/*.tsbuildinfo
 
-# === ROOT NODE_MODULES (should not be pushed) ===
-node_modules/
-package-lock.json
-package.json
-
-# === BACKEND (Spring Boot) ===
+# Backend
 backend/target/
-backend/.mvn/wrapper/maven-wrapper.jar
-backend/*.iml
-backend/.*.sw?
 backend/uploads/
-backend/.env
+backend/temp/
+backend/.mvn/wrapper/maven-wrapper.jar
 
-# === TERRAFORM ===
-terraform/.terraform/
-terraform/.terraform.lock.hcl
-terraform/terraform.tfstate
-terraform/terraform.tfstate.backup
-terraform/*.tfstate
-terraform/*.tfstate.backup
-terraform/.terraform.tfstate.lock.info
-**/.terraform/
-**/.terraform.lock.hcl
+# Embedding service
+__pycache__/
+*.pyc
+.venv/
+
+# Terraform
+.terraform/
 *.tfstate
-*.tfstate.backup
+*.tfstate.*
+tfplan
+*.tfplan
+crash.log
 
-# === Common ===
-**/*.log
-.DS_Store
-.env
-.idea/
+# Editors and system
 .vscode/
- 
-# Uploads (if not needed in repo)
-uploads/
+.idea/
+*.iml
+.DS_Store
+*.log
+.$*
+*.bkp
