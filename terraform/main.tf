@@ -12,7 +12,7 @@ module "networking" {
   private_subnet_count = var.private_subnet_count
 }
 
-# EKS Module - Kubernetes Cluster with 2 Node Groups
+# EKS Module - Kubernetes cluster with one managed node group
 module "eks" {
   source = "./modules/eks"
 
@@ -34,7 +34,7 @@ module "eks" {
   depends_on = [module.networking]
 }
 
-# RDS Module - PostgreSQL Multi-AZ Database
+# RDS Module - PostgreSQL database
 module "rds" {
   source = "./modules/rds"
 
@@ -140,20 +140,20 @@ module "nginx_proxy" {
   project_name     = var.project_name
   environment      = var.environment
   vpc_id           = module.networking.vpc_id
-  subnet_id        = module.networking.public_subnet_ids[0]  # eu-west-3a
+  subnet_id        = module.networking.public_subnet_ids[0] # eu-west-3a
   instance_type    = "t3.micro"
   eks_cluster_name = module.eks.cluster_name
-  
+
   # SSH key for EC2 access (generated locally)
   ssh_public_key = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCcLTCiMRpBZXuzoWo38K6g0l7pROf+rwRin00EtfELNu8i4Ua/jZfRgwCyaGBOB8pG0KGVFeLUGmQGICtWqyIEAPsEMW5n2PaH2RdDDviMR5QPscF2KmDVoTJ81b2vTHEoZrAl1Qr+tK60+1ov00Ca5mmVfDOMSDzUa3afmw82p11Pnuie3YlyyX87ZC8CJCnhtSDnkHayAPPQd7COqmQNKSgFAROx2GTieLRZYTFLURrguT8j0kVGosZqJQ3vqGGwZqEslA4sI59a39d6AmsaZ/1ScOz0o/dtjh60xbJOELAsVtiaYh9gi6WXwFXiIWJKwmtf+8D9j1ipKgcVKsk2NxL81k9qRNPzbO2jOTPuEBzG5bxXETgQJftjL8Vj9agi63ROabfthvxvDVGWI4tTOiVIsrtGta1mkiGEDuXRYW9rKKg9yPY/a+N2K1uWgk1CIaSk4CSLQBvf1MdFrG1YnoP3j939lvWhCSNmQWNb8KmIlcZqEHjpWyjH/sRoLGfQ7g/MYGKF/ju8l+OdkzfesGdicz0paUrfIHBPd9Fck4x3L4bCdjzVYpgEWNUItFSS0ID9APuPy36mo575G76sZY+ucKDnKsNk9AkRVy1zEBICXmsk9515xODOTlrHhbSRbHcH0U84GpvsNtOspHjifaS+OaG+ULvhK5m1cz9Yaw== jobvector-nginx-proxy"
-  
+
   # Allow SSH from anywhere (restrict this in production)
   ssh_allowed_cidrs = ["0.0.0.0/0"]
-  
+
   # NodePort configuration for services
   frontend_nodeport = 30080
   backend_nodeport  = 30081
-  
+
   # EKS node private IPs for upstream configuration
   eks_node_ips = [
     "10.0.10.97",

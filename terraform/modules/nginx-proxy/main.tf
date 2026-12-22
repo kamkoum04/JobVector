@@ -159,10 +159,10 @@ resource "aws_instance" "nginx" {
   iam_instance_profile   = aws_iam_instance_profile.nginx_profile.name
 
   user_data = templatefile("${path.module}/user-data.sh", {
-    eks_cluster_name    = var.eks_cluster_name
-    frontend_nodeport   = var.frontend_nodeport
-    backend_nodeport    = var.backend_nodeport
-    eks_node_ips        = var.eks_node_ips
+    eks_cluster_name  = var.eks_cluster_name
+    frontend_nodeport = var.frontend_nodeport
+    backend_nodeport  = var.backend_nodeport
+    eks_node_ips      = var.eks_node_ips
   })
 
   root_block_device {
