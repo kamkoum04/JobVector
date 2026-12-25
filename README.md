@@ -2,7 +2,7 @@
 
 JobVector is a job platform that uses AI to match candidates with job offers. A candidate uploads a CV as a PDF, the app reads it with a language model, and the employer sees each application with a matching score.
 
-![AWS architecture of JobVector](docs/images/aws-architecture.png)
+![AWS architecture: users reach the app on EKS through Nginx, and GitHub Actions deploys new code](docs/images/aws-overview.png)
 
 ## Features
 
@@ -73,7 +73,9 @@ cd frontend && npm ci --legacy-peer-deps && npm test
 - **Separate AI services:** the embedding service and Ollama run on their own, so the backend stays small.
 - **Infrastructure as code:** Terraform creates the network, the cluster, the database and the Nginx server.
 
-![Kubernetes architecture of JobVector](docs/images/kubernetes-architecture.png)
+![Kubernetes architecture: frontend, backend, embedding service, Ollama and monitoring](docs/images/kubernetes-overview.png)
+
+Pictures with more detail: [AWS network](docs/images/aws-architecture.png) and [Kubernetes objects](docs/images/kubernetes-architecture.png).
 
 To run JobVector on AWS, read the [deployment guide](docs/deployment.md).
 
